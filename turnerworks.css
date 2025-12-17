@@ -1,0 +1,482 @@
+/* * POP ART CSS LIBRARY (v1.0)
+ * ==========================================
+ * A pure CSS design system inspired by 1930s comic books, 
+ * Roy Lichtenstein, and the Pop Art movement.
+ * * DESIGN PHILOSOPHY:
+ * 1. High Saturation: Uses CMYK-style primary colors.
+ * 2. Hard Edges: No border-radius or blurred shadows.
+ * 3. Print Artifacts: Simulates misaligned printing (offset) and Ben-Day dots.
+ * 4. Bold Outlines: Thick black borders (ink).
+ */
+
+
+/* --------------------------------------------------------------------------
+   1. CSS VARIABLES & THEME CONFIGURATION
+   --------------------------------------------------------------------------
+   Centralized control for colors, spacing, and stroke widths.
+   Override these in your own CSS to change the theme globally.
+*/
+:root {
+    /* PALETTE: CMYK-inspired vibrant colors */
+    --c-ink:    #1a1a1a;  /* "Black" ink - slightly off-black for warmth */
+    --c-paper:  #fffdf5;  /* "White" paper - slightly cream to look aged */
+    --c-red:    #ff4136;
+    --c-blue:   #0074d9;
+    --c-cyan:   #39cccc;
+    --c-yellow: #ffdc00;
+    --c-green:  #2ecc40;
+    --c-purple: #b10dc9;
+    --c-orange: #ff851b;
+    --c-pink:   #f012be;
+    
+    /* DIMENSIONS: Controls the "chunkiness" of the UI */
+    --border-width:  3px;  /* Thickness of the ink lines */
+    --shadow-offset: 6px;  /* Distance of the hard drop shadow */
+    --radius:        0px;  /* Keep 0px for that sharp, cut-paper look */
+}
+
+
+/* --------------------------------------------------------------------------
+   2. PATTERN UTILITIES
+   --------------------------------------------------------------------------
+   Classes to add comic-book texture to backgrounds.
+   Usage: Add class="pattern-dots" to any div.
+*/
+
+
+/* Ben-Day Dots: Simulates the dot-printing process used in old comics */
+.pattern-dots {
+    background-image: radial-gradient(var(--c-ink) 15%, transparent 16%);
+    background-size: 10px 10px;
+    opacity: 0.1; /* Keeps it subtle so text remains readable */
+}
+
+
+/* Print Stripes: Good for backgrounds or section breaks */
+.pattern-stripes {
+    background: repeating-linear-gradient(
+        45deg,
+        var(--c-paper),
+        var(--c-paper) 10px,
+        #e6e6e6 10px,
+        #e6e6e6 20px
+    );
+}
+
+
+/* --------------------------------------------------------------------------
+   3. GLOBAL RESET & BASE STYLES
+   --------------------------------------------------------------------------
+*/
+body {
+    font-family: 'Courier New', Courier, monospace; /* Typewriter/Script style */
+    background-color: var(--c-cyan);
+    /* Global Background: White dots on cyan field */
+    background-image: 
+        radial-gradient(circle, #ffffff 20%, transparent 20%),
+        radial-gradient(circle, #ffffff 20%, transparent 20%);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    color: var(--c-ink);
+    line-height: 1.5;
+    margin: 0;
+    padding: 20px;
+}
+
+
+/* The main content wrapper. Looks like a comic panel. */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--c-paper);
+    padding: 50px;
+    border: var(--border-width) solid var(--c-ink);
+    /* The "Offset Print" Shadow: Solid color, no blur */
+    box-shadow: 15px 15px 0 0 var(--c-ink); 
+    position: relative;
+}
+
+
+/* Decorative "Staples" - Adds faux binding marks to the top left */
+.container::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    width: 100%;
+    height: 10px;
+    background: repeating-linear-gradient(
+        90deg, 
+        var(--c-ink) 0, 
+        var(--c-ink) 20px, 
+        transparent 20px, 
+        transparent 40px
+    );
+    height: 8px;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. TYPOGRAPHY
+   --------------------------------------------------------------------------
+   Headings use impact fonts and text-shadows to mimic misaligned color plates.
+*/
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 0;
+    color: var(--c-ink);
+    /* The misaligned shadow effect */
+    text-shadow: 3px 3px 0 var(--c-yellow); 
+}
+
+
+h1 { 
+    font-size: 3.5rem; 
+    text-shadow: 4px 4px 0 var(--c-red); 
+    transform: rotate(-1deg); /* Slight tilt adds energy */
+}
+
+
+/* Styled to look like a caption box or sidebar header */
+h2 { 
+    font-size: 2.5rem; 
+    border-left: 15px solid var(--c-ink); 
+    padding-left: 20px; 
+    background: var(--c-yellow); 
+    display: inline-block; 
+    transform: skewX(-5deg); /* Shear effect */
+    margin-bottom: 30px; 
+}
+
+
+p { 
+    font-weight: bold; 
+    font-size: 1.1rem; 
+}
+
+
+a { 
+    color: var(--c-blue); 
+    text-decoration: none; 
+    border-bottom: 3px solid var(--c-blue); /* Thick underline */
+    background: transparent;
+    transition: 0.2s;
+}
+
+
+a:hover { 
+    background: var(--c-blue); 
+    color: #fff; 
+}
+
+
+/* Code blocks look like technical readouts */
+pre, code {
+    font-family: 'Courier New', monospace;
+}
+
+
+code {
+    background: var(--c-ink);
+    color: var(--c-yellow);
+    padding: 2px 5px;
+}
+
+
+pre {
+    background: var(--c-ink);
+    color: var(--c-green); /* Retro terminal phosphor look */
+    border: var(--border-width) solid var(--c-ink);
+    padding: 20px;
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 rgba(0,0,0,0.2);
+    overflow-x: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. BUTTONS (.btn)
+   --------------------------------------------------------------------------
+   High contrast interactive elements.
+   Interaction: The button moves physically down when pressed to simulate mechanics.
+*/
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #fff;
+    border: var(--border-width) solid var(--c-ink);
+    color: var(--c-ink);
+    font-family: 'Impact', sans-serif;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--c-ink);
+    transition: all 0.1s;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+
+/* Hover: Slight lift */
+.btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 4px 4px 0 0 var(--c-ink);
+}
+
+
+/* Active: Pressed flat */
+.btn:active {
+    transform: translate(6px, 6px);
+    box-shadow: 0 0 0 0 var(--c-ink);
+}
+
+
+/* Button Variants */
+.btn-primary   { background-color: var(--c-red); color: #fff; }
+.btn-secondary { background-color: var(--c-blue); color: #fff; }
+.btn-success   { background-color: var(--c-green); }
+.btn-warning   { background-color: var(--c-yellow); }
+.btn-danger    { 
+    background-color: var(--c-ink); 
+    color: var(--c-red); 
+    border-color: var(--c-red); 
+}
+
+
+/* --------------------------------------------------------------------------
+   6. FORMS
+   --------------------------------------------------------------------------
+   Inputs are chunky boxes with hard focus states.
+*/
+.form-group { margin-bottom: 25px; }
+
+
+label { 
+    display: block; 
+    margin-bottom: 8px; 
+    font-weight: 800; 
+    text-transform: uppercase; 
+    font-size: 0.9rem;
+}
+
+
+.form-control {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1rem;
+    font-family: 'Courier New', monospace;
+    border: var(--border-width) solid var(--c-ink);
+    border-radius: 0;
+    box-sizing: border-box;
+    background: #fff;
+    box-shadow: 4px 4px 0 0 #ccc; /* Subtle gray shadow when inactive */
+}
+
+
+/* Focus: Blue shadow highlights active field */
+.form-control:focus {
+    outline: none;
+    background: var(--c-paper);
+    box-shadow: 4px 4px 0 0 var(--c-blue);
+    border-color: var(--c-blue);
+}
+
+
+/* Custom Checkbox/Radio styling using pseudo-elements */
+.checkbox-container, .radio-container {
+    display: block;
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+/* Hide default browser checkbox */
+input[type=checkbox], input[type=radio] {
+    position: absolute;
+    opacity: 0;
+    height: 0; width: 0;
+}
+
+
+/* Custom box */
+.checkmark, .radio-mark {
+    position: absolute;
+    top: 0; left: 0;
+    height: 20px; width: 20px;
+    background-color: #fff;
+    border: 2px solid var(--c-ink);
+    box-shadow: 2px 2px 0 0 var(--c-ink);
+}
+
+
+.radio-mark { border-radius: 50%; }
+
+
+/* Checked states */
+input:checked ~ .checkmark { background-color: var(--c-yellow); }
+input:checked ~ .radio-mark { background-color: var(--c-red); }
+
+
+/* The "Tick" mark */
+.checkmark:after { content: ""; position: absolute; display: none; }
+input:checked ~ .checkmark:after {
+    display: block;
+    left: 6px; top: 2px; 
+    width: 5px; height: 10px;
+    border: solid var(--c-ink);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+
+
+/* --------------------------------------------------------------------------
+   7. TABLES
+   --------------------------------------------------------------------------
+*/
+table { 
+    width: 100%; 
+    border-collapse: separate; 
+    border-spacing: 0; 
+    margin-bottom: 20px; 
+    border: var(--border-width) solid var(--c-ink); 
+}
+
+
+th, td { 
+    border-bottom: 2px solid var(--c-ink); 
+    padding: 15px; 
+    text-align: left; 
+}
+td { border-right: 1px solid var(--c-ink); }
+th { 
+    background: var(--c-ink); 
+    color: #fff; 
+    text-transform: uppercase; 
+    font-family: 'Impact', sans-serif; 
+    letter-spacing: 1px; 
+}
+tbody tr:hover { background-color: var(--c-yellow); }
+
+
+/* --------------------------------------------------------------------------
+   8. COMPONENTS (Cards, Alerts, Dialogs)
+   --------------------------------------------------------------------------
+*/
+
+
+/* Alerts: Styled like narration boxes */
+.alert {
+    padding: 20px;
+    margin-bottom: 20px;
+    border: var(--border-width) solid var(--c-ink);
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 rgba(0,0,0,0.1);
+    position: relative;
+    font-weight: bold;
+}
+/* Adds a large transparent exclamation point */
+.alert::after {
+    content: "!";
+    position: absolute;
+    right: 10px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Impact';
+    font-size: 2rem;
+    opacity: 0.2;
+}
+
+
+.alert-info    { background-color: var(--c-cyan); }
+.alert-success { background-color: var(--c-green); }
+.alert-danger  { background-color: var(--c-red); color: #fff; }
+
+
+/* Cards: The classic comic panel look */
+.card {
+    border: var(--border-width) solid var(--c-ink);
+    background: #fff;
+    box-shadow: 8px 8px 0 0 var(--c-ink);
+    transition: transform 0.2s;
+    margin-bottom: 20px;
+}
+
+
+/* Hover: "Pops" the card towards the user */
+.card:hover {
+    transform: rotate(-1deg) scale(1.02);
+    z-index: 10;
+}
+
+
+.card-header {
+    padding: 10px 15px;
+    background: var(--c-yellow);
+    border-bottom: var(--border-width) solid var(--c-ink);
+    font-family: 'Impact', sans-serif;
+    text-transform: uppercase;
+}
+
+
+.card-body { padding: 20px; }
+
+
+/* Images in cards get a saturation boost to match the art style */
+.card-img-top { 
+    width: 100%; 
+    height: auto; 
+    display: block; 
+    border-bottom: var(--border-width) solid var(--c-ink);
+    filter: contrast(120%) saturate(120%);
+}
+
+
+/* Modals / Dialogs */
+dialog {
+    border: 4px solid var(--c-ink);
+    box-shadow: 10px 10px 0 0 rgba(0,0,0,1);
+    padding: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   9. UTILITIES
+   --------------------------------------------------------------------------
+*/
+
+
+/* Separator Line with pattern */
+hr { 
+    border: 0; 
+    height: 4px; 
+    background: var(--c-ink); 
+    margin: 40px 0;
+    /* Diagonal stripe pattern within the line */
+    background-image: linear-gradient(
+        45deg, 
+        var(--c-ink) 25%, 
+        transparent 25%, 
+        transparent 50%, 
+        var(--c-ink) 50%, 
+        var(--c-ink) 75%, 
+        transparent 75%, 
+        transparent
+    );
+    background-size: 8px 8px;
+}
+
+
+/* Simple Grid System */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+
+.text-center { text-align: center; }
+.w-full { width: 100%; }
